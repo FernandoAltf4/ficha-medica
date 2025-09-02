@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Médica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Ficha Médica</h1>
+
+    <form id="fichaForm" novalidate>
+      <div class="grid">
+        <label>RUT
+          <input type="text" id="rut" name="rut" placeholder="12.345.678-5" required autocomplete="off">
+          <small class="error" id="rutError"></small>
+        </label>
+
+        <label>Nombres
+          <input type="text" id="nombres" name="nombres" placeholder="Juan Carlos" required minlength="2" maxlength="60">
+          <small class="error" id="nombresError"></small>
+        </label>
+
+        <label>Apellidos
+          <input type="text" id="apellidos" name="apellidos" placeholder="Pérez García" required minlength="2" maxlength="60">
+          <small class="error" id="apellidosError"></small>
+        </label>
+
+        <label>Dirección
+          <input type="text" id="direccion" name="direccion" placeholder="Av. Siempre Viva 123" maxlength="120">
+          <small class="error" id="direccionError"></small>
+        </label>
+
+        <label>Ciudad
+          <input type="text" id="ciudad" name="ciudad" placeholder="Santiago" required maxlength="60">
+          <small class="error" id="ciudadError"></small>
+        </label>
+
+        <label>Teléfono
+          <input type="tel" id="telefono" name="telefono" placeholder="+56912345678" required>
+          <small class="error" id="telefonoError"></small>
+        </label>
+
+        <label>Email
+          <input type="email" id="email" name="email" placeholder="nombre@dominio.cl" required>
+          <small class="error" id="emailError"></small>
+        </label>
+
+        <label>Fecha de Nacimiento
+          <input type="date" id="fecha" name="fecha" required>
+          <small class="error" id="fechaError"></small>
+        </label>
+
+        <label>Estado civil
+          <select id="estado" name="estado" required>
+            <option value="">Seleccione...</option>
+            <option value="Soltero">Soltero</option>
+            <option value="Casado">Casado</option>
+            <option value="Divorciado">Divorciado</option>
+            <option value="Viudo">Viudo</option>
+          </select>
+          <small class="error" id="estadoError"></small>
+        </label>
+
+        <label class="full">Comentarios
+          <textarea id="comentarios" name="comentarios" rows="3" placeholder="Observaciones del paciente (máx 300 caracteres)" maxlength="300"></textarea>
+          <small class="error" id="comentariosError"></small>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="guardarBtn" class="btn primary">Guardar</button>
+        <button type="reset" id="limpiarBtn" class="btn danger">Limpiar</button>
+        <button type="button" id="cerrarBtn" class="btn secondary">Cerrar</button>
+      </div>
+    </form>
+
+    <section class="busqueda">
+      <h2>Búsqueda por Apellido</h2>
+      <div class="searchbar">
+        <input type="text" id="buscarApellido" placeholder="Ingrese apellido...">
+        <button id="buscarBtn" class="btn">Buscar</button>
+        <button id="listarBtn" class="btn">Listar todos</button>
+      </div>
+
+      <div id="resultado" class="resultado"></div>
+      <table id="tablaResultados" class="tabla" hidden>
+        <thead>
+          <tr>
+            <th>RUT</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <small>Proyecto académico - Semana 3 Testing - <span id="anio"></span></small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
